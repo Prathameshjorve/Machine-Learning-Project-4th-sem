@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node (Frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.next/
+
+# OS
+.DS_Store
+Thumbs.db
+*.lnk
+
+# IDE specific
+.vscode/settings.json
+.vscode/tasks.json
+.idea/
+
+# Model files (optional - uncomment if you don't want to commit)
+# *.pth
+# *.pkl
+# *.h5
+# *.model
+
+# Data (optional - uncomment if you don't want to commit)
+# Dataset/
+# *.csv
+# *.xlsx
