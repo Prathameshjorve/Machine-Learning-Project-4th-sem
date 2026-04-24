@@ -51,7 +51,7 @@ pip install -r requirements.txt
 ### 3. Ensure Model Files Exist
 
 Required files in the project root:
-- `best_model.pth` - Trained model weights
+- `best_efficientnet_model.pth` - Trained model weights
 - `classes.json` - Class definitions
 - `classes.json` format:
 ```json
@@ -249,7 +249,7 @@ if __name__ == "__main__":
 Create `.env` file:
 
 ```env
-MODEL_PATH=best_model.pth
+MODEL_PATH=best_efficientnet_model.pth
 CLASSES_PATH=classes.json
 DEVICE=auto  # or 'cuda' or 'cpu'
 ```
@@ -372,7 +372,7 @@ handler = Mangum(app)
 ## 🐛 Troubleshooting
 
 ### Model not found
-- Ensure `best_model.pth` is in the project root
+- Ensure `best_efficientnet_model.pth` is in the project root
 - Check file permissions
 - Verify model architecture matches ResNet18
 

@@ -30,7 +30,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "✅ Node: $nodeVersion" -ForegroundColor $success
 
 # Check model files
-$modelPath = "best_model.pth"
+$modelPath = "best_efficientnet_model.pth"
 $classesPath = "classes.json"
 
 if (!(Test-Path $modelPath)) {

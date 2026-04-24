@@ -322,7 +322,7 @@ python api.py --log-level debug
 python -c "import torch; print(torch.cuda.is_available())"
 
 # Test model loading
-python -c "import torch; torch.load('best_model.pth')"
+python -c "import torch; torch.load('best_efficientnet_model.pth')"
 ```
 
 ---

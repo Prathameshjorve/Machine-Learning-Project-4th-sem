@@ -123,7 +123,7 @@ for epoch in range(epochs):
     # =========================
     if accuracy > best_acc:
         best_acc = accuracy
-        torch.save(model.state_dict(), "best_model.pth")
+        torch.save(model.state_dict(), "best_efficientnet_model.pth")
         print("🔥 Best model saved!")
 
 # =========================

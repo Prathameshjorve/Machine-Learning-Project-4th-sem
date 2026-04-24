@@ -1,15 +1,20 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
-import { Cloud, Zap, AlertTriangle, CheckCircle, Upload, Trash2 } from 'lucide-react';
+import { Cloud, Zap, AlertTriangle, CheckCircle, Upload } from 'lucide-react';
 import Header from './components/Header';
 import UploadCard from './components/UploadCard';
 import ResultCard from './components/ResultCard';
 import RecommendationCard from './components/RecommendationCard';
 import HistoryPanel from './components/HistoryPanel';
 import AnimatedBackground from './components/AnimatedBackground';
+import SensorPanel from './components/SensorPanel';
+import CameraPanel from './components/CameraPanel';
+
+const API_BASE = 'http://127.0.0.1:8000';
 
 function App() {
+  const fileInputRef = useRef(null);
   const [uploadedImage, setUploadedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [prediction, setPrediction] = useState(null);
@@ -17,17 +22,21 @@ function App() {
   const [error, setError] = useState(null);
   const [dragActive, setDragActive] = useState(false);
   const [history, setHistory] = useState([]);
-  const [showHistory, setShowHistory] = useState(false);
-  const fileInputRef = useRef(null);
 
+  const [temperature, setTemperature] = useState(30);
+  const [irradiance, setIrradiance] = useState(600);
+  const [yieldValue, setYieldValue] = useState(700);
+  const [sensorLoading, setSensorLoading] = useState(false);
+  const [sensorError, setSensorError] = useState(null);
+  const [sensorResult, setSensorResult] = useState(null);
   const faultConfig = {
-    'Clean': {
+    Clean: {
       color: 'green',
       icon: CheckCircle,
       recommendation: '✅ Panel is in optimal condition. No maintenance needed.',
       badge: 'Healthy'
     },
-    'Dusty': {
+    Dusty: {
       color: 'yellow',
       icon: Cloud,
       recommendation: '🧹 Clean the panel surface to restore efficiency. Use soft cloth and distilled water.',
@@ -59,10 +68,10 @@ function App() {
     }
   };
 
-  const handleDrag = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragActive(e.type === 'dragenter' || e.type === 'dragover');
+  const handleDrag = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDragActive(event.type === 'dragenter' || event.type === 'dragover');
   };
 
   const processFile = async (file) => {
@@ -73,47 +82,54 @@ function App() {
 
     setUploadedImage(file);
     const reader = new FileReader();
-    reader.onload = (e) => setImagePreview(e.target.result);
+    reader.onload = (event) => setImagePreview(event.target.result);
     reader.readAsDataURL(file);
     setError(null);
     setPrediction(null);
   };
 
-  const handleDrop = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleDrop = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     setDragActive(false);
 
-    const files = e.dataTransfer.files;
-    if (files?.[0]) processFile(files[0]);
+    const files = event.dataTransfer.files;
+    if (files?.[0]) {
+      processFile(files[0]);
+    }
   };
 
-  const handleFileSelect = (e) => {
-    const files = e.target.files;
-    if (files?.[0]) processFile(files[0]);
+  const handleFileSelect = (event) => {
+    const files = event.target.files;
+    if (files?.[0]) {
+      processFile(files[0]);
+    }
   };
 
   const sendPredictionRequest = async () => {
-    if (!uploadedImage) return;
+    if (!uploadedImage) {
+      return;
+    }
 
     const formData = new FormData();
     formData.append('file', uploadedImage);
+    formData.append('source', 'upload_test');
 
     setLoading(true);
     setError(null);
 
     try {
-      const response = await axios.post('http://127.0.0.1:8000/predict', formData);
+      const response = await axios.post(`${API_BASE}/predict`, formData);
 
       if (response.data?.prediction) {
         const result = {
           prediction: response.data.prediction,
-          confidence: response.data.confidence || 0.95,
+          confidence: response.data.confidence ?? 0,
           timestamp: new Date().toLocaleTimeString(),
-          imagePreview: imagePreview
+          imagePreview
         };
         setPrediction(result);
-        setHistory([result, ...history.slice(0, 9)]);
+        setHistory((currentHistory) => [result, ...currentHistory.slice(0, 9)]);
       } else {
         setError('❌ Invalid response from server');
       }
@@ -127,45 +143,84 @@ function App() {
     }
   };
 
+  const runSensorPrediction = async () => {
+    setSensorLoading(true);
+    setSensorError(null);
+
+    try {
+      const payload = {
+        temperature,
+        irradiance,
+        yield: yieldValue
+      };
+
+      const response = await axios.post(`${API_BASE}/predict-sensor`, payload);
+
+      setSensorResult({
+        prediction: response.data.prediction,
+        label: response.data.label,
+        confidence: response.data.confidence,
+        timestamp: new Date().toLocaleTimeString(),
+        inputs: response.data.inputs
+      });
+    } catch (error) {
+      setSensorError(
+        error.response?.data?.detail ||
+        error.message ||
+        'Sensor prediction failed. Ensure backend is running on http://127.0.0.1:8000'
+      );
+    } finally {
+      setSensorLoading(false);
+    }
+  };
+
   const handleReset = () => {
     setUploadedImage(null);
     setImagePreview(null);
     setPrediction(null);
     setError(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
   };
 
   const handleClearHistory = () => {
     setHistory([]);
   };
 
+  const handleResetSensor = () => {
+    setTemperature(30);
+    setIrradiance(600);
+    setYieldValue(700);
+    setSensorResult(null);
+    setSensorError(null);
+  };
+
   const handleSelectFromHistory = (item) => {
     setPrediction(item);
     setImagePreview(item.imagePreview);
-    setShowHistory(false);
+  };
+
+  const handleCameraPrediction = (cameraResult) => {
+    setPrediction(cameraResult);
+    setImagePreview(cameraResult.imagePreview);
+    setHistory((currentHistory) => [cameraResult, ...currentHistory.slice(0, 9)]);
+    setError(null);
   };
 
   const config = prediction ? faultConfig[prediction.prediction] : null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
-      {/* Animated Background */}
       <AnimatedBackground />
 
-      {/* Main Content */}
       <div className="relative z-10">
         <Header />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - Upload & Results */}
             <div className="lg:col-span-2 space-y-6">
-              {/* Upload Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                 <UploadCard
                   dragActive={dragActive}
                   imagePreview={imagePreview}
@@ -184,7 +239,8 @@ function App() {
                 />
               </motion.div>
 
-              {/* Action Button */}
+              <CameraPanel faultConfig={faultConfig} onPrediction={handleCameraPrediction} />
+
               {imagePreview && !prediction && (
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -199,11 +255,9 @@ function App() {
                     whileTap={{ scale: 0.98 }}
                     className="flex-1 relative px-8 py-4 rounded-xl font-bold text-lg overflow-hidden group disabled:opacity-50"
                   >
-                    {/* Glow Effect */}
                     <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 opacity-75 group-hover:opacity-100 blur-lg transition-opacity duration-300"></div>
                     <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500"></div>
 
-                    {/* Content */}
                     <div className="relative flex items-center justify-center gap-2 text-white">
                       {loading ? (
                         <>
@@ -235,7 +289,6 @@ function App() {
                 </motion.div>
               )}
 
-              {/* Error Message */}
               <AnimatePresence>
                 {error && (
                   <motion.div
@@ -249,7 +302,6 @@ function App() {
                 )}
               </AnimatePresence>
 
-              {/* Result Card */}
               <AnimatePresence>
                 {prediction && config && (
                   <motion.div
@@ -266,7 +318,6 @@ function App() {
                 )}
               </AnimatePresence>
 
-              {/* Recommendation Card */}
               <AnimatePresence>
                 {prediction && config && (
                   <motion.div
@@ -274,21 +325,33 @@ function App() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 }}
                   >
-                    <RecommendationCard
-                      prediction={prediction.prediction}
-                      config={config}
-                    />
+                    <RecommendationCard prediction={prediction.prediction} config={config} />
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Right Column - History */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-6"
             >
+              <SensorPanel
+                temperature={temperature}
+                solarIrradiance={irradiance}
+                totalYield={yieldValue}
+                setTemperature={setTemperature}
+                setSolarIrradiance={setIrradiance}
+                setTotalYield={setYieldValue}
+                onPredict={runSensorPrediction}
+                loading={sensorLoading}
+                result={sensorResult}
+                error={sensorError}
+                onReset={handleResetSensor}
+                imagePrediction={prediction}
+              />
+
               <HistoryPanel
                 history={history}
                 onSelectItem={handleSelectFromHistory}

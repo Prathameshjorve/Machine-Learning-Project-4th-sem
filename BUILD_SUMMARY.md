@@ -110,7 +110,7 @@ d:\Course Project Sem 4\ML\
 ├── 📄 FEATURES.md               ← Feature roadmap
 ├── ▶️  start.ps1                ← One-click start (Windows)
 ├── .gitignore
-├── best_model.pth               ← Your existing model
+├── best_efficientnet_model.pth               ← Your existing model
 ├── classes.json                 ← Class definitions
 ├── 
 ├── frontend/                    ← NEW: React web app
@@ -195,7 +195,7 @@ d:\Course Project Sem 4\ML\
 - 100MB disk space
 
 ### Model Files (Already in your folder)
-- `best_model.pth` - Trained model
+- `best_efficientnet_model.pth` - Trained model
 - `classes.json` - Class labels
 
 ---
@@ -384,7 +384,7 @@ python api.py
 - Clear browser cache (Ctrl+Shift+Del)
 
 ### Predictions not working?
-- Verify best_model.pth exists
+- Verify best_efficientnet_model.pth exists
 - Check classes.json format
 - Test at http://127.0.0.1:8000/docs
 - Review backend logs

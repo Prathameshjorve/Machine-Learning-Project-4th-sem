@@ -18,10 +18,10 @@ with open("classes.json", "r") as f:
 # =========================
 # LOAD MODEL
 # =========================
-model = models.resnet18()
-model.fc = nn.Linear(model.fc.in_features, len(classes))
+model = models.efficientnet_b0(weights=None)
+model.classifier[1] = nn.Linear(model.classifier[1].in_features, len(classes))
 
-model.load_state_dict(torch.load("best_model.pth", map_location=device))
+model.load_state_dict(torch.load("best_efficientnet_model.pth", map_location=device))
 model = model.to(device)
 model.eval()
 
@@ -30,7 +30,8 @@ model.eval()
 # =========================
 transform = transforms.Compose([
     transforms.Resize((224, 224)),
-    transforms.ToTensor()
+    transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 ])
 
 # =========================

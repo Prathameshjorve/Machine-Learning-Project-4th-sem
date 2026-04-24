@@ -92,7 +92,7 @@ d:\Course Project Sem 4\ML/
 │  ├─ requirements.txt             ← Dependencies
 │  └─ .gitignore
 │
-├─ 📊 best_model.pth               ← Your trained model
+├─ 📊 best_efficientnet_model.pth               ← Your trained model
 ├─ 🏷️  classes.json                ← Class labels
 ├─ ▶️  start.ps1                   ← One-click start
 └─ .gitignore                      ← Git ignore rules
@@ -230,7 +230,7 @@ A: Read [FEATURES.md](FEATURES.md)
 A: Check [SETUP_GUIDE.md](SETUP_GUIDE.md) "Troubleshooting" section
 
 ### Q: Can I modify the model?
-A: Yes! Retrain it and replace `best_model.pth`
+A: Yes! Retrain it and replace `best_efficientnet_model.pth`
 
 ### Q: Can I add more fault types?
 A: Yes! Update `classes.json` and retrain the model
@@ -285,7 +285,7 @@ A: Yes! Multiple deployment options support load balancing
 
 - [ ] Python 3.10+ installed
 - [ ] Node.js 16+ installed
-- [ ] best_model.pth exists
+- [ ] best_efficientnet_model.pth exists
 - [ ] classes.json exists
 - [ ] Backend starts without errors
 - [ ] Frontend loads at localhost:5173

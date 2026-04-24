@@ -9,7 +9,7 @@ d:\Course Project Sem 4\ML\
 ├── app.py (existing Streamlit app)
 ├── train_model.py
 ├── test_model.py
-├── best_model.pth (trained model)
+├── best_efficientnet_model.pth (trained model)
 ├── solar_model.pth
 ├── classes.json (class definitions)
 ├── Dataset/
@@ -178,7 +178,7 @@ pip list
 cd "d:\Course Project Sem 4\ML"
 
 # Check if these exist:
-# - best_model.pth (should exist)
+# - best_efficientnet_model.pth (should exist)
 # - classes.json (should exist)
 
 # If classes.json is missing, create it:
@@ -210,7 +210,7 @@ python -u api.py
 | Issue | Solution |
 |-------|----------|
 | `ModuleNotFoundError: No module named 'fastapi'` | Run `pip install -r requirements.txt` |
-| `FileNotFoundError: best_model.pth` | Ensure file exists in project root |
+| `FileNotFoundError: best_efficientnet_model.pth` | Ensure file exists in project root |
 | `Port 8000 already in use` | Kill process: `lsof -ti:8000 \| xargs kill -9` |
 | `CUDA out of memory` | Add to api.py: `torch.cuda.empty_cache()` |
 
@@ -447,11 +447,11 @@ Open browser F12:
 3. Verify API URL in App.jsx
 
 #### Model Not Loading
-**Error:** `FileNotFoundError: best_model.pth`
+**Error:** `FileNotFoundError: best_efficientnet_model.pth`
 
 **Solution:**
-1. Ensure `best_model.pth` exists in project root
-2. Check file isn't corrupted: `python -c "import torch; torch.load('best_model.pth')"`
+1. Ensure `best_efficientnet_model.pth` exists in project root
+2. Check file isn't corrupted: `python -c "import torch; torch.load('best_efficientnet_model.pth')"`
 
 #### Out of Memory
 **Error:** `RuntimeError: CUDA out of memory`
@@ -503,7 +503,7 @@ Before seeking help, verify:
 
 - [ ] Backend running: `curl http://127.0.0.1:8000/health` returns 200
 - [ ] Frontend running: Browser shows UI at localhost:5173
-- [ ] Best_model.pth exists in project root
+- [ ] best_efficientnet_model.pth exists in project root
 - [ ] classes.json exists with 6 classes
 - [ ] Python 3.10+ installed
 - [ ] Node.js 16+ installed

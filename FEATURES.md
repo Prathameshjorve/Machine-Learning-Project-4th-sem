@@ -211,7 +211,7 @@
 
 ### From Streamlit to React
 1. Both apps use the same PyTorch model
-2. Keep best_model.pth unchanged
+2. Keep best_efficientnet_model.pth unchanged
 3. Update frontend URL in React app
 4. Maintain same API contract
 5. No model retraining needed

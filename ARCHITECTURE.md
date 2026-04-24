@@ -258,7 +258,7 @@ Python 3.10+
 Local Machine
 ├─ Frontend: http://localhost:5173
 ├─ Backend: http://127.0.0.1:8000
-└─ Model: best_model.pth
+└─ Model: best_efficientnet_model.pth
 ```
 
 ### Production (Cloud)

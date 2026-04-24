@@ -56,7 +56,7 @@ d:\Course Project Sem 4\ML\
 ├── 📄 README.md                    ← Main project overview
 ├── 📄 SETUP_GUIDE.md               ← Detailed setup instructions
 ├── ▶️  start.ps1                   ← Quick start script (Windows)
-├── 📊 best_model.pth               ← Trained PyTorch model
+├── 📊 best_efficientnet_model.pth               ← Trained PyTorch model
 ├── 🏷️  classes.json                ← Class definitions
 ├── 🐍 app.py                       ← Existing Streamlit app
 ├── 🧪 train_model.py
@@ -259,7 +259,7 @@ Press F12 in browser → Console tab
 | "Module not found" | Install dependencies: `pip install -r requirements.txt` |
 | "CORS error" | Ensure backend and frontend URLs match |
 | "Port in use" | Change port in config or kill process |
-| "Model not found" | Ensure `best_model.pth` exists in root |
+| "Model not found" | Ensure `best_efficientnet_model.pth` exists in root |
 
 See [SETUP_GUIDE.md](./SETUP_GUIDE.md) for detailed troubleshooting.
 

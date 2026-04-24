@@ -285,7 +285,7 @@ services:
       - PYTHONUNBUFFERED=1
     restart: always
     volumes:
-      - ./best_model.pth:/app/best_model.pth
+      - ./best_efficientnet_model.pth:/app/best_efficientnet_model.pth
       - ./classes.json:/app/classes.json
 
   frontend:
